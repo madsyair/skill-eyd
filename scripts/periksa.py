@@ -12,6 +12,8 @@ Pemakaian:
   Kategori B-gaya (klise, kata kabur, penguat kosong, verba lemah, kalimat seragam) selalu WARNING:
   ini soal "baik", bukan "benar", dan perlu penilaian konteks (lihat references/menulis-baik.md).
   python3 periksa.py naskah.md --ragam populer # longgarkan aturan ragam cakapan
+  Kategori A-harfiah menandai kata yang diduga terjemahan harfiah (recipe → resep, run → jalan) menurut kata di
+  sekitarnya; selalu WARNING. Kalimat lengkap dan alat untuk kata yang belum terdaftar: scripts/harfiah.py.
   Kategori N-penggal memeriksa pemenggalan kata buatan penulis: kata terpenggal di akhir baris (ca-\nra),
   \hyphenation{...} dan \- pada LaTeX (lihat references/pemenggalan-kata.md dan scripts/penggal.py).
 
@@ -21,6 +23,7 @@ Temuan bukan vonis: pemeriksa tidak memahami konteks. Tinjau tiap temuan sebelum
 import re, sys, json, argparse, subprocess, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from penggal import nilai_penggalan
+from harfiah import periksa_harfiah
 from collections import Counter
 
 # ---------- 1. Kamus kata tidak baku -> baku (aman untuk --fix) ----------
@@ -289,8 +292,9 @@ def ratakan_markup(teks, ext):
         teks=re.sub(r"\\[a-zA-Z]+\*?(\[[^\]]*\])?(\{[^}]*\})?","",teks)
         teks=teks.replace("~"," ").replace("\\\\","").replace("``",'"').replace("''",'"')
         teks=re.sub(r"[{}]","",teks)
-    elif ext in (".md",".markdown"):
-        teks=re.sub(r"\s*\$\$.*?\$\$\s*"," RUMUS ",teks,flags=re.S)
+    elif ext in (".md",".markdown",".qmd",".rmd"):
+        # baris yang hilang karena rumus digabung dikembalikan di akhir baris gabungan agar nomor baris temuan tetap benar
+        teks=re.sub(r"(\s*\$\$.*?\$\$\s*)([^\n]*)",lambda m:" RUMUS "+m.group(2)+"\n"*m.group(1).count("\n"),teks,flags=re.S)
         teks=re.sub(r"\$[^$\n]+\$","SIMBOL",teks)
         teks=re.sub(r"`[^`\n]+`","KODE",teks)
         teks=re.sub(r"!\[[^\]]*\]\([^)]*\)","",teks)
@@ -713,6 +717,7 @@ def main():
         teks=teks2
     temuan=periksa(teks,a.ragam)
     temuan+=periksa_singkatan(teks)
+    temuan+=periksa_harfiah(teks)
     ext=os.path.splitext(a.berkas)[1].lower()
     if ext not in (".docx",".odt",".rtf",".html",".htm"):
         mentah=open(a.berkas,encoding="utf8").read()

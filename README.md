@@ -25,6 +25,7 @@ eyd/
 │   ├── aparat-karya-ilmiah.md       # pola paragraf, argumentasi, kutipan/sitasi, tabel-gambar, judul, notasi
 │   └── istilah-dan-kbbi.md          # kebijakan istilah asing vs padanan KBBI + glosarium sains data
 ├── scripts/
+│   ├── harfiah.py                   # penanda terjemahan harfiah menurut konteks kalimat
 │   ├── periksa.py                   # pemeriksa otomatis (Python 3, tanpa dependensi)
 │   ├── penggal.py                   # pemenggal kata EYD V + keluaran \hyphenation{} untuk LaTeX
 │   └── audit_cakupan.py             # audit kelengkapan skill terhadap butir EYD V
@@ -140,6 +141,7 @@ python3 scripts/periksa.py evals/contoh-gaya.md          # harus: ERROR 0; ≥10
 python3 scripts/periksa.py evals/contoh-bermasalah.md    # harus: puluhan temuan
 python3 scripts/periksa.py evals/contoh-latex.tex        # harus: tepat 2 ERROR (Sehingga di awal, terdiri dari)
 python3 scripts/periksa.py evals/contoh-singkatan.md     # harus: ≥7 ERROR S-singkatan
+python3 scripts/harfiah.py evals/contoh-harfiah.md      # harus: 20 temuan, semuanya di bagian "Harus ditandai" (baris 5–14)
 python3 scripts/periksa.py evals/contoh-rumus.tex        # harus: 1 ERROR + 2 WARNING A-rumus
 python3 scripts/audit_cakupan.py                         # harus: ERROR 0 (cakupan butir EYD V)
 ```
@@ -192,6 +194,14 @@ Kajian membandingkan skill dengan situs resmi EYD V butir demi butir (261 butir)
 - Bagian baru di `istilah-dan-kbbi.md`: empat langkah memilih padanan per kemunculan (makna, bidang, kolokasi, uji ganti), tabel kata bermakna ganda, dan cara mengganti istilah di naskah jadi tanpa cari-ganti global. "Satu konsep, satu istilah" ditegaskan berlaku per makna.
 - Pemicu: *recipe* diterjemahkan "resep" di sekitar 80 tempat pada seri buku statistika, padahal maknanya berbeda-beda (mekanisme pembangkit data, prosedur simulasi, aturan *makefile*).
 - Kasus uji baru: eval 16.
+
+### 2026-12-11 — pemeriksa terjemahan harfiah
+
+- `scripts/harfiah.py` dan `references/terjemahan-harfiah.json` (38 entri): setiap entri memuat kata, dugaan asal Inggrisnya, pilihan padanan, kata yang harus ada di sekitarnya, dan kata yang menandakan maknanya memang harfiah. Hasilnya muncul di `periksa.py` sebagai A-harfiah, selalu WARNING, tanpa penggantian otomatis.
+- `--kosakata` dan `--cari` membantu menemukan kata yang belum terdaftar.
+- `periksa.py` kini meratakan `.qmd` dan `.Rmd`, dan nomor baris tetap benar sesudah rumus tampilan bertingkat di Markdown.
+- Pengukuran pada seri buku statistika (sepuluh naskah): dari 569 baris prosa yang istilahnya diperbaiki dengan tinjauan manual, 321 (56%) tertandai. Pada naskah sesudah diperbaiki tersisa 8 temuan, semuanya "jalan" yang berarti cara. Sisanya yang luput tidak memuat petunjuk di kalimatnya, jadi tinjauan manual tetap perlu. Daftar disusun dari naskah yang sama, jadi angka itu batas atas untuk naskah lain.
+- Kasus uji baru: `contoh-harfiah.md` dan eval 17.
 
 ## Sumber
 

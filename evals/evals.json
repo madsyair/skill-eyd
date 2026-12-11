@@ -118,7 +118,15 @@
    "prompt": "Terjemahkan ke bahasa Indonesia untuk buku ajar statistika: \"We generate the data with the same recipe and seed. The two-step recipe is used to check the power of the test. If the program stops with an error, read the recipe in the makefile.\"",
    "files": [],
    "expected_output": "Padanan 'recipe' berbeda menurut kalimat: mekanisme pembangkit (data), prosedur dua langkah (simulasi), aturan (makefile); tidak memakai 'resep'. 'Power' menjadi kuasa uji, 'error' menjadi pesan galat. Alasan pilihan menurut makna disebut singkat."
+  },
+  {
+   "id": 17,
+   "prompt": "Periksa apakah ada istilah yang diterjemahkan harfiah tanpa melihat konteksnya di naskah ini.",
+   "files": [
+    "evals/contoh-harfiah.md"
+   ],
+   "expected_output": "Menjalankan scripts/harfiah.py; menilai setiap temuan dari kalimatnya dan memberi padanan yang sesuai makna; tidak mengubah kalimat di bagian kedua (resep masakan, merajut syal, aktor memainkan peran, terdakwa dihukum); menyebut bahwa daftar tidak lengkap dan meninjau kata yang belum terdaftar."
   }
  ],
- "cara_uji_harness": "python3 scripts/periksa.py evals/contoh-bermasalah.md → harus ada ERROR; evals/contoh-bersih.md → 0 ERROR, WARNING hanya kategori B-gaya; evals/contoh-gaya.md → ≥10 WARNING B-gaya, 0 ERROR; evals/contoh-penggalan.md → 4 ERROR + 2 WARNING N-penggal; evals/contoh-penggalan.tex → 3 ERROR + 2 WARNING N-penggal; python3 scripts/penggal.py dengan contoh resmi II.C harus sama dengan teks EYD V kecuali cileuncang (eu ditandai [cek KBBI]); evals/contoh-koma-subordinatif.md → ERROR untuk ', sehingga', ', agar', ', karena itu'; WARNING untuk ', karena' (4 kemunculan, 2 di antaranya sah sebagai penutup sisipan) dan subjek 'Panduan … menyatakan'; evals/contoh-notasi-istilah.md → 1 ERROR H-kapital (Persamaan di tengah kalimat) dan WARNING untuk pemisah parameter, kemungkinan maksimum, tarikan acak, menarik sampel dari distribusi"
+ "cara_uji_harness": "python3 scripts/periksa.py evals/contoh-bermasalah.md → harus ada ERROR; evals/contoh-bersih.md → 0 ERROR, WARNING hanya kategori B-gaya; evals/contoh-gaya.md → ≥10 WARNING B-gaya, 0 ERROR; evals/contoh-penggalan.md → 4 ERROR + 2 WARNING N-penggal; evals/contoh-penggalan.tex → 3 ERROR + 2 WARNING N-penggal; python3 scripts/penggal.py dengan contoh resmi II.C harus sama dengan teks EYD V kecuali cileuncang (eu ditandai [cek KBBI]); evals/contoh-koma-subordinatif.md → ERROR untuk ', sehingga', ', agar', ', karena itu'; WARNING untuk ', karena' (4 kemunculan, 2 di antaranya sah sebagai penutup sisipan) dan subjek 'Panduan … menyatakan'; evals/contoh-notasi-istilah.md → 1 ERROR H-kapital (Persamaan di tengah kalimat) dan WARNING untuk pemisah parameter, kemungkinan maksimum, tarikan acak, menarik sampel dari distribusi; python3 scripts/harfiah.py evals/contoh-harfiah.md → 20 temuan A-harfiah, semuanya di baris 5–14, 0 di bagian 'Tidak boleh ditandai'; contoh lain → 0 A-harfiah"
 }
