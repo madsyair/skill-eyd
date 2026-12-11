@@ -1,0 +1,465 @@
+{
+ "keterangan": "Kata yang sering muncul sebagai terjemahan harfiah. Dibaca scripts/harfiah.py. 'pola' regex (huruf kecil/besar diabaikan); 'wajib' = salah satu harus ada di kalimat yang sama (atau di paragraf yang sama bila 'lingkup' = 'paragraf'); 'kecuali' = bila ada di paragraf yang sama, maknanya dianggap memang harfiah. Temuan selalu WARNING: kalimat yang memutuskan.",
+ "entri": [
+  {
+   "kata": "resep",
+   "asal": "recipe",
+   "pola": "\\bresep(nya)?\\b",
+   "wajib": "",
+   "kecuali": "masak|dapur|kue|bumbu|makanan|minuman|hidangan|obat|dokter|apotek|apoteker|koki|sambal|gula|garam|sendok|teko|bahan masak",
+   "padanan": [
+    "mekanisme pembangkit (data)",
+    "prosedur (simulasi, validasi)",
+    "aturan (makefile)"
+   ],
+   "dari": "seri buku statistika 2026-12"
+  },
+  {
+   "kata": "jalan (satu kali eksekusi)",
+   "asal": "run",
+   "pola": "(?<!ruas )(?<!papan )(?<!tepi )(?<!sambil )(?<!sekali )(?<!tengah )(?<!waktu )(?<!siap )(?<!di )(?<!ke )(?<!memberi )(?<!menunjuk )(?<!seluruh )(?<!setengah )\\bjalan\\b(?!-)(?! (raya|keluar|pintas|tengah|kaki|memutar|lain|tol|buntu|masuk|menuju|kembali|cerita|dari soal|berbukit|ke|di|umum))",
+   "wajib": "\\bsampler|\\bmcmc|\\brantai|\\biterasi|\\bseed|\\bwarmup|divergen|r-hat|\\bthread|\\bess\\b|\\bdraws|\\bmcse|\\bkompilasi|\\badvi\\b|\\bstan\\b",
+   "kecuali": "kecelakaan|lalu lintas|blok sensus|aspal|kendaraan|rumah tangga di",
+   "padanan": [
+    "*run*",
+    "pelaksanaan",
+    "simulasi"
+   ],
+   "dari": "seri buku statistika 2026-12",
+   "lingkup": "paragraf"
+  },
+  {
+   "kata": "waktu jalan",
+   "asal": "run time",
+   "pola": "\\bwaktu jalan\\b(?! kaki)",
+   "wajib": "",
+   "kecuali": "kereta|bus\\b|kendaraan|berangkat|kaki",
+   "padanan": [
+    "waktu komputasi",
+    "waktu eksekusi"
+   ],
+   "dari": "seri buku statistika 2026-12"
+  },
+  {
+   "kata": "siap jalan",
+   "asal": "ready to run",
+   "pola": "\\bsiap jalan\\b",
+   "wajib": "program|berkas|kode|skrip|executable|aplikasi",
+   "kecuali": "",
+   "padanan": [
+    "siap dijalankan"
+   ],
+   "dari": "seri buku statistika 2026-12"
+  },
+  {
+   "kata": "ditanam",
+   "asal": "planted (value, error)",
+   "pola": "\\b(parameter|nilai|kesalahan|galat|pencilan|simbol|kode)(nya)? (yang )?(kita |sengaja )?(di)?tanam\\b|\\b(menanam|tanam(kan)?|menanamkan) (kesalahan|galat|parameter|pencilan)\\b",
+   "wajib": "",
+   "kecuali": "",
+   "padanan": [
+    "ditetapkan (nilai)",
+    "disisipkan (kesalahan)"
+   ],
+   "dari": "seri buku statistika 2026-12"
+  },
+  {
+   "kata": "dirajut",
+   "asal": "knit",
+   "pola": "\\b((di|me)?rajut(an)?|perajut)\\b",
+   "wajib": "kode|buku|dokumen|naskah|\\bbab\\b|quarto|knitr|laporan|chunk|berkas|skrip",
+   "kecuali": "benang|wol|kain|baju|syal|kerajinan|jarum",
+   "padanan": [
+    "dirender",
+    "disusun"
+   ],
+   "dari": "seri buku statistika 2026-12"
+  },
+  {
+   "kata": "dengan tangan",
+   "asal": "by hand",
+   "pola": "\\bdengan tangan\\b(?! (kosong|terbuka|kanan|kiri|sendiri|dingin|besi))",
+   "wajib": "hitung|turun|tulis|jalankan|rumus|gradien|matriks|integral|periksa|kalkul|jumlah|program|kode|telusur|menyetel|disetel",
+   "kecuali": "cuci|mencuci|jahit|menjahit|makan|melempar|memegang",
+   "padanan": [
+    "secara manual"
+   ],
+   "dari": "seri buku statistika 2026-12"
+  },
+  {
+   "kata": "lentur",
+   "asal": "flexible",
+   "pola": "\\b(ke)?lentur(an)?(nya)?\\b",
+   "wajib": "model|kurva|spline|metode|fungsi|regresi|prior|distribusi|pendekatan",
+   "kecuali": "beton|baja|logam|balok|karet|kayu|modulus|momen lentur|uji lentur|tubuh|senam",
+   "padanan": [
+    "fleksibel",
+    "fleksibilitas",
+    "luwes (ragam umum)"
+   ],
+   "dari": "seri buku statistika 2026-12"
+  },
+  {
+   "kata": "menenggelamkan",
+   "asal": "swamp",
+   "pola": "\\b(me|di)(ne|te)nggelamkan(nya)?\\b",
+   "wajib": "prior|data|sinyal|informasi|likelihood|efek|pola",
+   "kecuali": "kapal|banjir|perahu|air laut",
+   "padanan": [
+    "mendominasi",
+    "menutupi"
+   ],
+   "dari": "seri buku statistika 2026-12"
+  },
+  {
+   "kata": "memainkan peran",
+   "asal": "play a role",
+   "pola": "\\bmemainkan peran(an)?\\b",
+   "wajib": "",
+   "kecuali": "film|drama|teater|aktor|aktris|sandiwara|panggung",
+   "padanan": [
+    "berperan (sebagai)",
+    "mempunyai peran"
+   ],
+   "dari": "seri buku statistika 2026-12"
+  },
+  {
+   "kata": "harganya",
+   "asal": "at the cost/price of",
+   "pola": "\\bharganya (adalah|dibayar)\\b|\\bharga yang (harus|kita) (di)?bayar\\b|\\bdengan harga (interval|waktu|bias|presisi|ragam|varians|galat|sedikit|efisiensi|ketelitian)\\b|\\bada harganya\\b",
+   "wajib": "",
+   "kecuali": "\\brp\\b|rupiah|dolar|membeli|penjual|pembeli|pasar|tiket|barang|komoditas|toko",
+   "padanan": [
+    "konsekuensinya",
+    "dengan konsekuensi",
+    "akibatnya"
+   ],
+   "dari": "seri buku statistika 2026-12"
+  },
+  {
+   "kata": "meledak",
+   "asal": "explode, blow up",
+   "pola": "\\bmeledak\\b|\\bledakan (galat|gradien|nilai|ragam|varians)\\b",
+   "wajib": "galat|gradien|ragam|varians|energi|bobot|estimasi|kurva|iterasi|pita|simpangan",
+   "kecuali": "\\bbom\\b|tambang|petasan|gunung|tabung|penduduk|gas\\b",
+   "padanan": [
+    "melonjak",
+    "membesar tak terkendali",
+    "divergen"
+   ],
+   "dari": "seri buku statistika 2026-12"
+  },
+  {
+   "kata": "raksasa",
+   "asal": "giant",
+   "pola": "\\b(bobot|nilai|koefisien|galat|matriks|angka|ragam|varians) raksasa\\b",
+   "wajib": "",
+   "kecuali": "",
+   "padanan": [
+    "sangat besar"
+   ],
+   "dari": "seri buku statistika 2026-12"
+  },
+  {
+   "kata": "goyah",
+   "asal": "shaky",
+   "pola": "\\bgoyah\\b",
+   "wajib": "estimasi|bobot|hasil|kesimpulan|nilai|ragam|varians|peringkat|model",
+   "kecuali": "meja|kursi|iman|langkahnya|bangunan|tiang|ekonomi",
+   "padanan": [
+    "tidak stabil",
+    "tidak pasti"
+   ],
+   "dari": "seri buku statistika 2026-12"
+  },
+  {
+   "kata": "menjinakkan",
+   "asal": "tame",
+   "pola": "\\b(men|di)jinakkan(nya)?\\b",
+   "wajib": "bobot|ragam|varians|galat|data|prior|model|posterior|separasi|corong",
+   "kecuali": "\\bbom\\b|hewan|kuda|gajah|singa|ular",
+   "padanan": [
+    "mengatasi",
+    "mengendalikan"
+   ],
+   "dari": "seri buku statistika 2026-12"
+  },
+  {
+   "kata": "menobatkan",
+   "asal": "crown",
+   "pola": "\\b(me|di)nobatkan(nya)?\\b",
+   "wajib": "model|metode|estimasi|peringkat|algoritme",
+   "kecuali": "raja|ratu|juara|duta|putri",
+   "padanan": [
+    "menetapkan",
+    "memilih"
+   ],
+   "dari": "seri buku statistika 2026-12"
+  },
+  {
+   "kata": "dihukum",
+   "asal": "penalized",
+   "pola": "\\b(di|meng)hukum\\b(?! (pidana|mati|penjara))",
+   "wajib": "model|parameter|koefisien|kompleksitas|skor|fungsi|galat|loss|bobot",
+   "kecuali": "pengadilan|pidana|terdakwa|penjara|hakim|pelaku|korupsi|narapidana",
+   "padanan": [
+    "diberi penalti",
+    "mendapat penalti"
+   ],
+   "dari": "seri buku statistika 2026-12"
+  },
+  {
+   "kata": "jendela (data, waktu)",
+   "asal": "window",
+   "pola": "\\bjendela (waktu|data|pengamatan|ramalan|\\d{4})\\b|\\b(setiap|semua|empat|tiga|lima|per) jendela\\b",
+   "wajib": "deret|ramal|kuartal|bulan|tahun|data|galat|periode",
+   "kecuali": "rumah|kaca|browser|peramban|aplikasi|terminal|layar|tirai",
+   "padanan": [
+    "periode",
+    "rentang waktu",
+    "*window* (istilah komputasi)"
+   ],
+   "dari": "seri buku statistika 2026-12"
+  },
+  {
+   "kata": "datang dari",
+   "asal": "come from",
+   "pola": "\\b(nilai|galat|selisih|perbedaan|informasi|hasil|angka|variasi|keragaman|bukti|nol|bias|ketidakpastian|kesimpulan|percepatan)(nya)? (\\w+ ){0,3}datang dari\\b|\\bdatang dari (prior|data|distribusi|model|fungsi|perbandingan|galat|parameter|rumus|asumsi)\\b",
+   "wajib": "",
+   "kecuali": "",
+   "padanan": [
+    "berasal dari"
+   ],
+   "dari": "seri buku statistika 2026-12"
+  },
+  {
+   "kata": "menghormati (batas)",
+   "asal": "respect a constraint",
+   "pola": "\\bmenghormati (\\w+ )?(batas|batasan|kendala|urutan|skala|struktur)\\b",
+   "wajib": "",
+   "kecuali": "negara|wilayah|tetangga|orang lain|hak\\b",
+   "padanan": [
+    "mematuhi",
+    "memenuhi"
+   ],
+   "dari": "seri buku statistika 2026-12"
+  },
+  {
+   "kata": "hidup di/pada",
+   "asal": "live in/on",
+   "pola": "\\bhidup (di|pada) (interval|ruang|skala|bilangan|seluruh garis|sumbu|subruang|simpleks)\\b",
+   "wajib": "",
+   "kecuali": "penduduk|orang|hewan|makhluk|manusia|tanaman",
+   "padanan": [
+    "terdefinisi pada",
+    "berada di",
+    "bernilai pada"
+   ],
+   "dari": "seri buku statistika 2026-12"
+  },
+  {
+   "kata": "berbagi (parameter)",
+   "asal": "share",
+   "pola": "\\bberbagi (parameter|ambang|sebaran|prior|intersep|struktur|simpangan|satu (simpangan|prior|parameter|nilai|skala|laju))\\b",
+   "wajib": "",
+   "kecuali": "",
+   "padanan": [
+    "memakai ... yang sama",
+    "memakai ... bersama"
+   ],
+   "dari": "seri buku statistika 2026-12"
+  },
+  {
+   "kata": "mesin (komputer)",
+   "asal": "machine",
+   "pola": "\\b(di|pada) mesin (lain|penulis|kita|saya|ini|yang sama|yang berbeda)\\b|\\bmenurut mesin\\b",
+   "wajib": "detik|waktu|program|kode|inti|hitung|iterasi|seed|memori|paket|hasil|angka",
+   "kecuali": "pabrik|cuci|produksi|bensin|mobil|motor|jahit|bubut",
+   "padanan": [
+    "komputer"
+   ],
+   "dari": "seri buku statistika 2026-12"
+  },
+  {
+   "kata": "jujur (interval, model)",
+   "asal": "honest",
+   "pola": "\\b(interval|model|estimasi|ketidakpastian|galat baku|pita)(nya)? (yang )?(lebih )?jujur\\b|\\b(itu|justru|kedua) lebih jujur\\b|\\bjujur terhadap ketidakpastian",
+   "wajib": "",
+   "kecuali": "",
+   "padanan": [
+    "mencerminkan ketidakpastian",
+    "lebih tepat",
+    "lebih realistis"
+   ],
+   "dari": "seri buku statistika 2026-12"
+  },
+  {
+   "kata": "sehat (rantai, komputasi)",
+   "asal": "healthy",
+   "pola": "\\b(rantai|sampler|komputasi|gradien|integrator|diagnostik|posterior)(nya)? (yang |itu |tampak |sudah )?sehat\\b",
+   "wajib": "",
+   "kecuali": "",
+   "padanan": [
+    "tidak bermasalah",
+    "stabil",
+    "lolos diagnostik"
+   ],
+   "dari": "seri buku statistika 2026-12"
+  },
+  {
+   "kata": "lengket (rantai)",
+   "asal": "sticky",
+   "pola": "\\b(rantai|sampler|proses|status)(nya)? (yang )?(makin )?lengket\\b|\\bkelengketan\\b",
+   "wajib": "",
+   "kecuali": "\\blem\\b|perekat|cat\\b|adonan",
+   "padanan": [
+    "berautokorelasi tinggi",
+    "lama bertahan di satu nilai"
+   ],
+   "dari": "seri buku statistika 2026-12"
+  },
+  {
+   "kata": "membungkam (peringatan)",
+   "asal": "silence",
+   "pola": "\\bmembungkam (\\w+ )?(peringatan|keluaran|pesan)\\b|\\b(peringatan|pesan|keluaran)\\b[^.]{0,30}\\bdibungkam\\b",
+   "wajib": "",
+   "kecuali": "",
+   "padanan": [
+    "menyembunyikan",
+    "meniadakan"
+   ],
+   "dari": "seri buku statistika 2026-12"
+  },
+  {
+   "kata": "mengeluh (program)",
+   "asal": "complain",
+   "pola": "\\b(kompilator|program|stan|python|paket|pemeriksaan|r)\\b[^.]{0,30}\\bmengeluh(kan)?\\b",
+   "wajib": "",
+   "kecuali": "pelanggan|warga|pasien",
+   "padanan": [
+    "memberi peringatan",
+    "melaporkan galat"
+   ],
+   "dari": "seri buku statistika 2026-12"
+  },
+  {
+   "kata": "imbal hasil sekolah",
+   "asal": "returns to schooling",
+   "pola": "\\bimbal hasil sekolah\\b",
+   "wajib": "",
+   "kecuali": "",
+   "padanan": [
+    "imbal hasil pendidikan"
+   ],
+   "dari": "seri buku statistika 2026-12"
+  },
+  {
+   "kata": "model pesaing",
+   "asal": "competing model",
+   "pola": "\\bmodel pesaing\\b",
+   "wajib": "",
+   "kecuali": "",
+   "padanan": [
+    "model pembanding",
+    "model alternatif"
+   ],
+   "dari": "seri buku statistika 2026-12"
+  },
+  {
+   "kata": "runtuh (metode)",
+   "asal": "break down, collapse",
+   "pola": "\\b(metode|cara|algoritme|pendekatan|hampiran|asumsi|komponen|bobot)\\S* (\\S+ ){0,4}runtuh\\b|\\bruntuhnya (metode|asumsi|algoritme)\\b",
+   "wajib": "",
+   "kecuali": "bangunan|gedung|jembatan|kerajaan|rezim",
+   "padanan": [
+    "gagal",
+    "tidak berlaku",
+    "menyatu (komponen)"
+   ],
+   "dari": "seri buku statistika 2026-12"
+  },
+  {
+   "kata": "penyegar",
+   "asal": "refresher",
+   "pola": "\\b(subbab|bab|bagian|materi|kursus) penyegar(an)?\\b",
+   "wajib": "",
+   "kecuali": "",
+   "padanan": [
+    "tinjauan ulang",
+    "ulasan singkat"
+   ],
+   "dari": "seri buku statistika 2026-12"
+  },
+  {
+   "kata": "mengambil tempat",
+   "asal": "take place, take the place of",
+   "pola": "\\bmengambil tempat\\b",
+   "wajib": "",
+   "kecuali": "duduk|parkir|kursi|di barisan",
+   "padanan": [
+    "berlangsung, terjadi",
+    "menggantikan"
+   ],
+   "dari": "umum"
+  },
+  {
+   "kata": "di akhir hari",
+   "asal": "at the end of the day",
+   "pola": "\\b(pada|di) akhir hari\\b,",
+   "wajib": "",
+   "kecuali": "kerja|toko|perdagangan|jam",
+   "padanan": [
+    "pada akhirnya"
+   ],
+   "dari": "umum"
+  },
+  {
+   "kata": "kasus sudut, kasus tepi",
+   "asal": "corner case, edge case",
+   "pola": "\\bkasus (sudut|tepi|pojok)\\b",
+   "wajib": "",
+   "kecuali": "",
+   "padanan": [
+    "kasus batas",
+    "kasus khusus"
+   ],
+   "dari": "umum"
+  },
+  {
+   "kata": "memberi makan (model)",
+   "asal": "feed",
+   "pola": "\\bmemberi makan (model|jaringan|algoritme|program|fungsi)\\b",
+   "wajib": "",
+   "kecuali": "",
+   "padanan": [
+    "memasukkan data ke",
+    "memberi masukan kepada"
+   ],
+   "dari": "umum"
+  },
+  {
+   "kata": "di luar kotak",
+   "asal": "outside the box",
+   "pola": "\\b(berpikir|pemikiran|ide) di luar kotak\\b",
+   "wajib": "",
+   "kecuali": "",
+   "padanan": [
+    "berpikir kreatif",
+    "tidak terpaku pada kebiasaan"
+   ],
+   "dari": "umum"
+  },
+  {
+   "kata": "datang dengan (fitur)",
+   "asal": "come with",
+   "pola": "\\b(paket|fungsi|versi|program|perangkat lunak|aplikasi|model)(nya)? (ini |itu )?datang dengan\\b",
+   "wajib": "",
+   "kecuali": "",
+   "padanan": [
+    "dilengkapi dengan",
+    "memuat"
+   ],
+   "dari": "umum"
+  }
+ ]
+}

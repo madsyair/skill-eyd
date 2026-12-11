@@ -24,6 +24,7 @@ Tulisan yang **benar** mengikuti EYD V dan tata bahasa baku. Tulisan yang **baik
 | `references/peta-cakupan-eyd.md` | Peta setiap butir EYD V (261 butir) → tempatnya di ringkasan/rujukan/pemeriksa, dengan status ✓/◐/✗ dan hasil kajian cakupan | Saat ditanya apakah suatu kaidah dicakup; saat memperbarui skill |
 | `evals/` | Contoh naskah bermasalah/bersih + `evals.json` untuk menguji ulang skill setelah diubah | Saat memperbaiki skill ini |
 | `scripts/periksa.py` | Pemeriksa otomatis (harness). `--fix` menerapkan perbaikan aman; `--json` untuk loop; `--ragam populer` melonggarkan aturan cakapan; kategori N-penggal menilai penggalan buatan penulis; S-singkatan memeriksa singkatan per naskah; A-rumus memeriksa baris kosong di sekitar rumus tampilan | Setiap iterasi loop |
+| `scripts/harfiah.py` + `references/terjemahan-harfiah.json` | Menandai kata yang **diduga terjemahan harfiah** (*recipe* jadi "resep", *run* jadi "jalan", *by hand* jadi "dengan tangan") menurut kata di sekitarnya, lengkap dengan kalimat dan pilihan padanan. Ikut berjalan di `periksa.py` (kategori A-harfiah, selalu WARNING). `--kosakata` dan `--cari` untuk kata yang belum terdaftar |
 | `scripts/audit_cakupan.py` | Audit cakupan skill terhadap EYD V: subbab resmi lengkap, jumlah butir cocok, setiap butir terpetakan | Setiap kali skill diubah (wajib 0 ERROR) |
 | `scripts/penggal.py` | Pemenggal kata menurut EYD V II.C; `+` batas morfem, `--tex` mencetak `\hyphenation{...}` | Saat harus memenggal kata atau menyusun `\hyphenation` |
 
@@ -84,6 +85,8 @@ Padanan KBBI **tidak wajib dipakai** bila belum populer bagi pembaca sasaran, te
 - **B** (dikenal, tetapi istilah asing masih lazim di bidangnya): padanan (*asing*) — *pembelajaran mesin (machine learning)*, *mahadata (big data)*.
 - **C** (padanan belum populer): *asing* (padanan) — **podcast* (siniar)*, **server* (peladen)*, **overfitting* (kelewat pas)*.
 **Padanan mengikuti konteks kalimat.** Tentukan dulu makna kata di kalimat itu dan bidangnya, baru pilih padanan: *recipe* menjadi *mekanisme pembangkit* (data), *prosedur* (simulasi), atau *resep* (masakan); *power* menjadi *kuasa uji* atau *pangkat*. Konsistensi berlaku per makna, dan penggantian istilah ditinjau per kalimat, bukan dengan cari-ganti global.
+
+**Tinjauan terjemahan harfiah (wajib untuk teks yang ditulis atau diterjemahkan dari bahan berbahasa Inggris).** (1) Jalankan `python3 scripts/harfiah.py naskah.md` dan putuskan setiap temuan dari kalimatnya: ganti, atau biarkan bila maknanya memang harfiah. (2) Skrip hanya mengenal kata yang terdaftar. Untuk naskah panjang, jalankan `--kosakata`, saring kata sehari-hari yang janggal di bidang itu (kerja tangan, dapur, cuaca, perang, tubuh), lalu baca kalimatnya dengan `--cari 'kata'`. (3) Kata baru yang terbukti harfiah ditambahkan ke `terjemahan-harfiah.json` beserta kata yang menandai makna harfiahnya.
 
 Setelah penyebutan pertama, gunakan satu bentuk secara konsisten untuk makna yang sama. Istilah asing selalu miring; jangan bentuk hibrida (*diupload* → *diunggah*). Rinciannya dan glosarium bidang statistika/sains data ada di `istilah-dan-kbbi.md`.
 

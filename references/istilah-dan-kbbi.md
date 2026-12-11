@@ -56,6 +56,8 @@ Padanan dipilih untuk **makna di kalimat itu**, bukan untuk kata Inggrisnya. Sat
 
 Tabel ini contoh cara berpikir, bukan daftar cari-ganti. Keputusan penulis dan kelaziman bidang pembaca didahulukan.
 
+**Pemeriksa otomatis.** `python3 scripts/harfiah.py naskah.md` menandai kata dari `terjemahan-harfiah.json` bila kalimatnya bukan konteks harfiah ("resep" di kalimat simulasi ditandai, di kalimat masakan tidak). Temuannya dugaan: langkah 1–4 di atas tetap yang memutuskan. Daftar itu tidak lengkap; kata yang belum terdaftar dicari dengan `--kosakata` dan `--cari`.
+
 **Saat mengganti istilah di naskah yang sudah jadi:** daftar semua kemunculan beserta kalimatnya, kelompokkan menurut makna, tetapkan padanan per kelompok, lalu ganti per kelompok. Jangan menjalankan cari-ganti global untuk satu kata. Biarkan kemunculan yang maknanya memang harfiah ("resep" di analogi dapur), dan periksa kata yang kebetulan memuat potongan yang sama.
 
 ## Format penulisan pada penyebutan pertama
