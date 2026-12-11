@@ -128,7 +128,7 @@ Padanan KBBI **tidak wajib dipakai** bila belum populer bagi pembaca sasaran, te
 | B | padanan dikenal, istilah asing masih lazim | padanan (*asing*) | *pembelajaran mesin (machine learning)* |
 | C | padanan belum populer | *asing* (padanan) | **podcast* (siniar)*, **server* (peladen)* |
 
-Setelah penyebutan pertama, satu konsep memakai satu istilah secara konsisten. Glosarium ±100 istilah statistika, sains data, dan komputasi ada di `references/istilah-dan-kbbi.md`.
+Padanan dipilih menurut **makna di kalimat**, bukan menurut kata Inggrisnya: satu kata Inggris dapat punya beberapa padanan (*error*: galat, pesan galat, kesalahan tipe I). Setelah penyebutan pertama, satu konsep memakai satu istilah secara konsisten. Glosarium ±100 istilah statistika, sains data, dan komputasi ada di `references/istilah-dan-kbbi.md`.
 
 ## Menguji perubahan
 
@@ -186,6 +186,12 @@ Kajian membandingkan skill dengan situs resmi EYD V butir demi butir (261 butir)
 - **Singkatan dan kepanjangannya**: rujukan baru `singkatan-akronim.md`. `periksa.py` (S-singkatan) kini menandai singkatan yang dipakai sebelum atau tanpa diperkenalkan, diperkenalkan berulang, kepanjangan berkapital yang bukan nama diri, imbuhan/klitik tanpa tanda hubung, jamak *-s*, gelar tanpa titik/koma, *dll..*, *Rp.*, *Kg*, *P-3K*, akronim salah bentuk, dan pleonasme (*nomor NIP, data DTSEN*).
 - **Rumus tampilan bagian dari paragraf**: teks lanjutan sesudah rumus tidak diindentasi (`aparat-karya-ilmiah.md` §7); `periksa.py` (A-rumus) menandai baris kosong di sekitar rumus di LaTeX/Markdown.
 - Kasus uji baru: eval 13–15.
+
+### 2026-12-11 — istilah mengikuti konteks kalimat
+
+- Bagian baru di `istilah-dan-kbbi.md`: empat langkah memilih padanan per kemunculan (makna, bidang, kolokasi, uji ganti), tabel kata bermakna ganda, dan cara mengganti istilah di naskah jadi tanpa cari-ganti global. "Satu konsep, satu istilah" ditegaskan berlaku per makna.
+- Pemicu: *recipe* diterjemahkan "resep" di sekitar 80 tempat pada seri buku statistika, padahal maknanya berbeda-beda (mekanisme pembangkit data, prosedur simulasi, aturan *makefile*).
+- Kasus uji baru: eval 16.
 
 ## Sumber
 

@@ -112,6 +112,12 @@
    "prompt": "Apakah skill ini sudah mencakup semua kaidah EYD V? Periksa cakupannya.",
    "files": [],
    "expected_output": "Menjalankan scripts/audit_cakupan.py; melaporkan jumlah butir resmi, persentase ✓/◐/✗, subbab resmi yang hilang dari eyd-v-lengkap.md (harus nol), dan butir ◐/✗ beserta rencana perbaikannya; tidak mengklaim cakupan tanpa menjalankan audit."
+  },
+  {
+   "id": 16,
+   "prompt": "Terjemahkan ke bahasa Indonesia untuk buku ajar statistika: \"We generate the data with the same recipe and seed. The two-step recipe is used to check the power of the test. If the program stops with an error, read the recipe in the makefile.\"",
+   "files": [],
+   "expected_output": "Padanan 'recipe' berbeda menurut kalimat: mekanisme pembangkit (data), prosedur dua langkah (simulasi), aturan (makefile); tidak memakai 'resep'. 'Power' menjadi kuasa uji, 'error' menjadi pesan galat. Alasan pilihan menurut makna disebut singkat."
   }
  ],
  "cara_uji_harness": "python3 scripts/periksa.py evals/contoh-bermasalah.md → harus ada ERROR; evals/contoh-bersih.md → 0 ERROR, WARNING hanya kategori B-gaya; evals/contoh-gaya.md → ≥10 WARNING B-gaya, 0 ERROR; evals/contoh-penggalan.md → 4 ERROR + 2 WARNING N-penggal; evals/contoh-penggalan.tex → 3 ERROR + 2 WARNING N-penggal; python3 scripts/penggal.py dengan contoh resmi II.C harus sama dengan teks EYD V kecuali cileuncang (eu ditandai [cek KBBI]); evals/contoh-koma-subordinatif.md → ERROR untuk ', sehingga', ', agar', ', karena itu'; WARNING untuk ', karena' (4 kemunculan, 2 di antaranya sah sebagai penutup sisipan) dan subjek 'Panduan … menyatakan'; evals/contoh-notasi-istilah.md → 1 ERROR H-kapital (Persamaan di tengah kalimat) dan WARNING untuk pemisah parameter, kemungkinan maksimum, tarikan acak, menarik sampel dari distribusi"
